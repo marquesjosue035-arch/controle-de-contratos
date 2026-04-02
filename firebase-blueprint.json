@@ -1,0 +1,56 @@
+{
+  "entities": {
+    "user": {
+      "title": "User",
+      "description": "App user profile",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string" },
+        "email": { "type": "string" },
+        "displayName": { "type": "string" },
+        "role": { "type": "string", "enum": ["admin", "user"] }
+      },
+      "required": ["uid", "email"]
+    },
+    "contract": {
+      "title": "Contract",
+      "description": "Tourism contract details",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "contractNumber": { "type": "string" },
+        "clientName": { "type": "string" },
+        "totalValue": { "type": "number" },
+        "downPayment": { "type": "number" },
+        "installments": { "type": "integer" },
+        "paymentMethod": { "type": "string" },
+        "status": { "type": "string", "enum": ["Ativo", "Quitado", "Cancelado"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "cancelledAt": { "type": "string", "format": "date-time" },
+        "cancellationReason": { "type": "string" },
+        "createdBy": { "type": "string" }
+      },
+      "required": ["contractNumber", "clientName", "totalValue", "status", "createdBy"]
+    },
+    "receivable": {
+      "title": "Receivable",
+      "description": "Installment payment details",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "contractId": { "type": "string" },
+        "installmentNumber": { "type": "integer" },
+        "amount": { "type": "number" },
+        "dueDate": { "type": "string", "format": "date-time" },
+        "paidDate": { "type": "string", "format": "date-time" },
+        "status": { "type": "string", "enum": ["pending", "paid", "overdue"] }
+      },
+      "required": ["contractId", "amount", "dueDate", "status"]
+    }
+  },
+  "firestore": {
+    "/users/{uid}": { "schema": "user", "description": "User profiles" },
+    "/contracts/{contractId}": { "schema": "contract", "description": "Contracts list" },
+    "/receivables/{receivableId}": { "schema": "receivable", "description": "Receivables list" }
+  }
+}
